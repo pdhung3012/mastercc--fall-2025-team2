@@ -1,0 +1,62 @@
+Project #1 — ConvNeXt
+
+🔗 GitHub: facebookresearch/ConvNeXt
+	•	Issue Found:
+	•	from timm.optim.nadam import Nadam → replaced with from torch.optim import NAdam as Nadam
+	•	transformers.optimization.Adafactor removed in newer versions.
+	•	Status: ✅ Works with minor fixes (optim import path and optimizer changes).
+
+⸻
+
+Project #2 — DEQ-DDIM
+
+🔗 GitHub: locuslab/deq-ddim
+	•	Issue Found: None.
+	•	Last commit: ~2 years ago (library updates included).
+	•	Status: ✅ Working fine.
+
+⸻
+
+Project #3 — RAFT & NeRF
+
+RAFT
+
+🔗 GitHub: princeton-vl/RAFT
+	•	Status: ✅ Working fine.
+
+NeRF
+
+🔗 GitHub: bmild/nerf
+	•	Issues Found:
+	•	imageio.imread(f, ignoregamma=True) → argument ignoregamma removed in newer imageio (v2.9+ with Pillow).
+	•	Error: TypeError: PillowPlugin.read() got an unexpected keyword argument 'ignoregamma'.
+	•	Keras/TensorFlow API changes:
+	•	Old behavior: Reshape((n)) accepted.
+	•	Newer Keras (TF 2.15 / Keras 3): requires tuple form → Reshape((n,)).
+	•	Status: ⚠️ Partially broken — requires updates for compatibility with modern imageio and TF/Keras API.
+
+⸻
+
+Project #4 — Soft-IntroVAE (ICLR’21)
+
+🔗 GitHub: taldatech/soft-intro-vae-pytorch
+	•	Status: ✅ Working fine.
+
+⸻
+
+Project #5 — CTSMA (ICML’21)
+
+🔗 GitHub: cchao0116/CTSMA-ICML21
+	•	Issue Found:
+	•	Error: AttributeError: module 'tensorflow._api.v2.random' has no attribute 'set_random_seed'.
+	•	Indicates reliance on older TensorFlow APIs removed in TF 2.x+.
+	•	Status: ❌ Not working with modern TensorFlow.
+
+⸻
+
+🔎 Summary
+	•	Working Fine: DEQ-DDIM, RAFT, Soft-IntroVAE
+	•	Working with Fixes: ConvNeXt (imports), NeRF (imageio + TF/Keras changes)
+	•	Broken: CTSMA (TensorFlow API removed)
+
+👉 Main pattern: most PyTorch repos still run with minor tweaks, while TensorFlow-based repos (esp. TF1-era code) are more likely to break due to stricter APIs and deprecated functions.
