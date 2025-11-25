@@ -54,9 +54,59 @@ Project #5 — CTSMA (ICML’21)
 
 ⸻
 
+Project #6 — DeepSleepNet
+
+🔗 GitHub: akaraspt/tinysleepnet
+	•	Issue Found:
+	•	Error: ModuleNotFoundError: No module named 'tensorflow.contrib' during import (model.py:6).
+	•	Root Cause: TensorFlow 2.x dropped the contrib module; repo expects TF 1.x APIs.
+	•	Status: ❌ Not working with modern TensorFlow.
+
+⸻
+
+Project #7 — TinySleepNet
+
+🔗 GitHub: akaraspt/deepsleepnet
+	•	Issues Found:
+	•	SyntaxWarning: invalid escape sequence '\/' (model.py lines 207, 411).
+	•	Traceback: tf.app.flags removed → AttributeError when accessing tf.app in TF 2.x.
+	•	Status: ❌ Requires TF 1.x utilities that are gone; code must be rewritten for TF 2.x.
+
+⸻
+
+Project #8 — Mask_RCNN
+
+🔗 GitHub: matterport/Mask_RCNN
+	•	Issue Found:
+	•	Error: pip install distutils → no matching distribution; distutils now bundled in stdlib/setuptools.
+	•	Root Cause: Setup instructions assume distutils package can be pip-installed, which is no longer true in Python 3.12.
+	•	Status: ⚠️ Install docs outdated; need alternative setup (e.g., ensure setuptools provides distutils).
+
+⸻
+
+Project #9 — StyleGAN2
+
+🔗 GitHub: NVlabs/stylegan2
+	•	Issue Found:
+	•	Traceback: ModuleNotFoundError: No module named 'tensorflow.contrib' inside dnnlib/tflib/tfutil.py.
+	•	Root Cause: Repository hard-codes TF 1.x contrib ops; TensorFlow 2.x removed contrib entirely.
+	•	Status: ❌ Broken unless TF 1.x is used or contrib-dependent code is refactored.
+
+⸻
+
+Project #10 — maskrcnn-benchmark
+
+🔗 GitHub: facebookresearch/maskrcnn-benchmark
+	•	Issue Found:
+	•	Traceback: AttributeError: module 'torch' has no attribute '_six' when importing torch inside a modern PyTorch build.
+	•	Root Cause: torch._six helper was deleted in PyTorch 2.x; repo still references it.
+	•	Status: ❌ Needs code updates (replace torch._six usage) for PyTorch 2.x+ compatibility.
+
+⸻
+
 🔎 Summary
 	•	Working Fine: DEQ-DDIM, RAFT, Soft-IntroVAE
-	•	Working with Fixes: ConvNeXt (imports), NeRF (imageio + TF/Keras changes)
-	•	Broken: CTSMA (TensorFlow API removed)
+	•	Working with Fixes: ConvNeXt (imports), NeRF (imageio + TF/Keras changes), Mask_RCNN (setup instructions)
+	•	Broken: CTSMA (TensorFlow API removed), DeepSleepNet & TinySleepNet (TF 1.x-only APIs), StyleGAN2 (tf.contrib dependency), maskrcnn-benchmark (torch._six removal)
 
 👉 Main pattern: most PyTorch repos still run with minor tweaks, while TensorFlow-based repos (esp. TF1-era code) are more likely to break due to stricter APIs and deprecated functions.
